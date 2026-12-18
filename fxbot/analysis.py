@@ -416,7 +416,7 @@ def analyze(symbol: str, mode: str, df: pd.DataFrame, df_htf: pd.DataFrame | Non
         cands.append(dict(side=s.side, entry=s.entry, sl=s.sl, tp=s.tp, rr=s.rr, entry_type=s.entry_type,
                           status=status, strategy=f"{STRATEGIES[s.strategy].label} ({mode})", why=s.reason, expiry=s.expiry,
                           time=s.time.isoformat(), family=s.family, key=s.strategy, invalidation=s.invalidation))
-    for p in (pats if signals else []):
+    for p in []:
         if p["side"] and p["status"] == "confirmed" and p.get("brk_recent") and "target" in p:
             risk = abs(price - p["sl"])
             reward = abs(p["target"] - price)
