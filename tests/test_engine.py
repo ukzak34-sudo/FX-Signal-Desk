@@ -121,8 +121,8 @@ def test_config_override(tmp_path):
     p = tmp_path / "c.json"
     p.write_text('{"risk": {"min_rr": 3.0}, "strategies": {"enabled": ["donchian"]}}')
     cfg = config.load(str(p))
-    assert cfg["risk"]["min_rr"] == 3.0 and cfg["risk"]["risk_pct"] == 1.0  # others keep their defaults
-   assert config.enabled_strategies(cfg) == []
+    assert cfg["risk"]["min_rr"] == 3.0 and cfg["risk"]["risk_pct"] == 1.0
+    assert config.enabled_strategies(cfg) == []
 
 # ---------------------------------------------------------------- dedupe / confluence
 def _sig(idx, side=1, strat="trendpull", fam="trend"):
