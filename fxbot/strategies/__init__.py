@@ -13,10 +13,7 @@ from .scalping import SessionBreakout
 from .swing import HeikinStoch
 from .trend import EmaCross, TrendPull
 
-STRATEGIES = {c.name: c for c in (
-    ICT, TrendPull, EmaCross, Donchian, BreakoutRetest, BollingerSqueeze, NR7,
-    SetForget, FailedBreakout, RSI2, BollingerReversion, SessionBreakout, HeikinStoch)}
-
+STRATEGIES = {c.name: c for c in (ICT,)}
 FAMILIES = {
     "ict": "ICT / SMC",
     "trend": "Trend following",
