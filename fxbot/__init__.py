@@ -17,4 +17,4 @@ def load_symbols(path: str = "pairs.txt") -> list[str]:
         return list(_FALLBACK)
 
 
-DEFAULT_SYMBOLS = load_symbols()
+DEFAULT_SYMBOLS = ["XAUUSD"]
