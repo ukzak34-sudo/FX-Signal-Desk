@@ -24,8 +24,8 @@ def frames(days=300):
     return _cache[days]
 
 
-def test_all_thirteen_strategies_registered_with_families():
-    assert len(STRATEGIES) >= 13
+def test_only_ict_strategy_registered():
+    assert list(STRATEGIES) == ["ict"]
     for name, cls in STRATEGIES.items():
         d = cls.describe()
         assert d["family"] in FAMILIES and d["label"] and d["summary"] and d["modes"], name
